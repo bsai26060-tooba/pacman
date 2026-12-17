@@ -76,3 +76,64 @@ int movePacman(int &score, int &playerRow , int &playerCol, char &move) {
     }
     return score;
 }
+void ghost1(int &ghostRow, int &ghostCol) {
+    int num=rand()%3;
+    if (num==0) {
+        ghostCol=ghostCol+0;
+    }else if (num==1) {
+        if (mazee[ghostRow][ghostCol+1] != '#') {
+            mazee[ghostRow][ghostCol]='.';
+            ghostCol=ghostCol+1;
+            mazee[ghostRow][ghostCol]='G';
+        }
+    }else if (num==2) {
+        if (mazee[ghostRow][ghostCol-1] != '#') {
+
+            mazee[ghostRow][ghostCol]='.';
+            ghostCol=ghostCol-1;
+            mazee[ghostRow][ghostCol]='G';
+        }
+    }
+    if (num==0) {
+        int numm=rand()%2;
+        if (numm==0) {
+            if (mazee[ghostRow+1][ghostCol] != '#') {
+                mazee[ghostRow][ghostCol]='.';
+                ghostRow=ghostRow+1;
+                mazee[ghostRow][ghostCol]='G';
+            }
+        }else if (numm==1) {
+            if (mazee[ghostRow-1][ghostCol] != '#') {
+                mazee[ghostRow][ghostCol]='.';
+                ghostRow=ghostRow-1;
+                mazee[ghostRow][ghostCol]='G';
+            }
+
+        }
+    }
+}
+int main() {
+        int l=1;
+        int m=1;
+        int h=3;
+        int j=4;
+        int playerRow = l;
+        int playerCol = m;
+        int ghostRow = h;
+        int ghostCol = j;
+        mazee[ghostRow][ghostCol]='G';
+        char move= ' ';;
+        int score = 0;
+        char underneath = ' ';
+        srand(time(0));
+        while (mazee[playerRow][playerCol-1]!='G') {
+            showMaze(mazee);
+            cin>>move;
+            score = movePacman(score, playerRow,playerCol,move);
+            ghost1(ghostRow,ghostCol);
+            cout<<"score is:"<<" "<<score<<endl;
+        }
+        showMaze(mazee);
+        cout<<"\n GAME END!!  Your score is"<<score<<endl;
+
+}
